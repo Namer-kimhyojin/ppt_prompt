@@ -43,7 +43,7 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const address = server.address();
 const origin = `http://127.0.0.1:${address.port}`;
 const browser = await chromium.launch({ channel: "msedge", headless: true });
-const expectedNavLabels = ["실무 가이드", "AI 업무 도구", "소개", "작업 도구 열기"];
+const expectedNavLabels = ["실무 가이드", "AI 업무 도구", "소개", "무료 앱", "작업 도구 열기"];
 const toolGuides = new Map([
   ["common-prompt", "commonPrompt"], ["pptx-request", "pptxPrompt"], ["document-design", "documentDesign"], ["slide-splitter", "generator"], ["form-image", "formImage"],
   ["map-image", "mapPrompt"], ["promotion-image", "promotion"], ["qr-code", "qrGenerator"],
@@ -91,7 +91,7 @@ try {
       const response = await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
       if (!response?.ok()) throw new Error(`${route} returned HTTP ${response?.status()}`);
       const publicNav = await readPublicNav(page);
-      const expectedVisibleLinkCount = viewport.width <= 820 ? 0 : 4;
+      const expectedVisibleLinkCount = viewport.width <= 820 ? 0 : 5;
       if (!matchesPublicNavContract(publicNav, expectedVisibleLinkCount)) {
         throw new Error(`${route} failed unified public navigation contract: ${JSON.stringify({ publicNav, viewport, expectedVisibleLinkCount })}`);
       }
@@ -187,7 +187,7 @@ try {
         }
       }
       const publicNav = await readPublicNav(page);
-      const expectedVisibleLinkCount = viewport.width <= 820 ? 0 : 4;
+      const expectedVisibleLinkCount = viewport.width <= 820 ? 0 : 5;
       if (publicNav.brandPath !== "/" || publicNav.featureDropdown !== "기능" || publicNav.visibleLinkCount !== expectedVisibleLinkCount) {
         throw new Error(`${route} failed tool guide navigation contract: ${JSON.stringify(publicNav)}`);
       }
@@ -227,7 +227,7 @@ try {
         }
       }
       const publicNav = await readPublicNav(page);
-      const expectedVisibleLinkCount = viewport.width <= 820 ? 0 : 4;
+      const expectedVisibleLinkCount = viewport.width <= 820 ? 0 : 5;
       if (!matchesPublicNavContract(publicNav, expectedVisibleLinkCount)) {
         throw new Error(`${route} failed unified public navigation contract: ${JSON.stringify({ publicNav, viewport, expectedVisibleLinkCount })}`);
       }

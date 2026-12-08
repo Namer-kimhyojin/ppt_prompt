@@ -79,7 +79,8 @@
     { label: "기능", href: "/features", dropdown: true, match: /^\/features/ },
     { label: "실무 가이드", href: "/guides/", match: /^\/guides\//, notMatch: /ppt-slide-planner-skill/ },
     { label: "AI 업무 도구", href: "/ai-tools/", match: /^\/ai-tools(?:\/|$)|ppt-slide-planner-skill/ },
-    { label: "소개", href: "/about", match: /^\/about/ }
+    { label: "소개", href: "/about", match: /^\/about/ },
+    { label: "무료 앱", href: "/#other-apps", className: "public-nav-apps" }
   ];
 
   function isCurrent(link) {
@@ -136,6 +137,7 @@
       frag.appendChild(wrap);
     } else {
       var a = el("a", { href: link.href, text: link.label });
+      if (link.className) a.className = link.className;
       if (isCurrent(link)) a.setAttribute("aria-current", "page");
       frag.appendChild(a);
     }

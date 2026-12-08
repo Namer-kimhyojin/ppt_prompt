@@ -254,3 +254,10 @@
   .public-brand img { width: 28px; height: 28px; }
   .public-nav > .public-nav-cta { padding-inline: 8px; font-size: 12px; }
 }
+/* 같은 개발자의 무료 앱 바로가기: 일반 링크와 구분되는 알약형 */
+.public-nav-links a.public-nav-apps { padding: 6px 12px; border-radius: 999px; background: #fff1e9; color: #c2410c; font-weight: 700; }
+.public-nav-links a.public-nav-apps:hover { background: #ffe1cf; color: #9a3412; }
+@media (max-width: 820px) {
+  .public-nav-links > a.public-nav-apps { padding: 12px; border-radius: 9px; }
+  .public-nav-links > a.public-nav-apps:hover { background: #ffe1cf; }
+}

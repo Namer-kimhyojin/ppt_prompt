@@ -48,16 +48,16 @@ function documentPage({ title, description, route, origin, active, body }) {
   <meta property="og:description" content="${escapeHtml(description)}" />
   <meta property="og:url" content="${escapeHtml(origin + route)}" />
   <meta property="og:image" content="${escapeHtml(origin)}/assets/brand/promptdeck-social-card.png" />
-  <link rel="stylesheet" href="/styles/public-nav.css?v=3" />
+  <link rel="stylesheet" href="/styles/public-nav.css?v=4" />
   <link rel="stylesheet" href="/styles/ai-tools.css?v=1" />
-  <script src="/src/public-nav.js?v=3" defer></script>
+  <script src="/src/public-nav.js?v=4" defer></script>
   <script src="/src/ai-tools-catalog.js?v=1" defer></script>
 </head>
 <body class="ai-tools-page">
   <a class="ai-skip-link" href="#main">본문 바로가기</a>
   <header class="public-header"><nav class="public-nav" aria-label="주요 메뉴">
     <a class="public-brand" href="/" aria-label="PromptDeck 홈"><img src="/assets/brand/promptdeck-mark.svg" alt="" />PromptDeck</a>
-    <div class="public-nav-links"><a href="/features">기능</a><a href="/guides/">실무 가이드</a><a href="/ai-tools/" aria-current="page">AI 업무 도구</a><a href="/about">소개</a><a class="public-nav-cta" href="/app">작업 도구 열기</a></div>
+    <div class="public-nav-links"><a href="/features">기능</a><a href="/guides/">실무 가이드</a><a href="/ai-tools/" aria-current="page">AI 업무 도구</a><a href="/about">소개</a><a class="public-nav-apps" href="/#other-apps">무료 앱</a><a class="public-nav-cta" href="/app">작업 도구 열기</a></div>
   </nav></header>
   <main id="main" class="ai-shell">
     ${sectionNavigation(active)}
